@@ -1,0 +1,14 @@
+﻿@using ContactBook.Models;
+
+@model Tag
+<div class="containter-sm">
+	<form class="form-control" asp-controller="Home" asp-action="AddTag" method="post">
+		<div class="mb-3">
+			<label class="form-label" asp-for="Name">Name</label>
+			<input type="text" placeholder="Tag Name" asp-for="Name" id="Name" class="form-control" />
+		</div>
+		<div class="mb-3">
+			<button type="submit" class="btn btn-primary">Add</button>
+		</div>
+	</form>
+</div>

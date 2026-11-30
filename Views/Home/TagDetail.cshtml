@@ -1,0 +1,24 @@
+﻿
+@using ContactBook.Models;
+
+@model Tag
+<div class="container">
+	<form class="form-control" asp-action="TagDetail" method="post" asp-controller="Home">
+		<div class="mb-3">
+			<label  class="form-label">@Model.Id</label>
+		</div>
+		<div class="mb-3">
+			<label for="Name" class="form-label" asp-for="Name">Name</label>
+			<input class="form-control" id="Name" name="Name" type="text" value="@Model.Name" asp-for="Name" />
+		</div>
+	</form>
+</div>
+<form class="form-control" asp-action="TagDelete" asp-controller="Home">
+	<div class="mb-3">
+		<label for="Id" class="form-label" asp-for="Id" hidden>Id</label>
+		<input class="form-control" id="Id" name="Id" type="text" value="@Model.Id" asp-for="Id" hidden />
+	</div>
+	<div class="mb-3">
+		<button type="submit" class="btn btn-danger">Delete</button>
+	</div>
+</form>

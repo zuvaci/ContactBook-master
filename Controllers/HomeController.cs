@@ -12,19 +12,37 @@ namespace ContactBook.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IContactService _contactService;
         private readonly INoteService _noteService;
+        private readonly ITagService _tagService;
 
 
-        public HomeController(ILogger<HomeController> logger, IContactService contactService, INoteService noteService)
+        public HomeController(ILogger<HomeController> logger, IContactService contactService, INoteService noteService, ITagService tagService)
         {
             _logger = logger;
             _contactService = contactService;
             _noteService = noteService;
+            _tagService = tagService;
         }
 
         public IActionResult Index()
         {
             var contacts = _contactService.GetAll();
             return View(contacts);
+        }
+        public IActionResult Tag()
+        {
+            var tags = _tagService.GetAll();
+            return View(tags);
+        }
+        public IActionResult TagDetail(int id)
+        {
+            var tag = _tagService.GetById(id);
+            return View(tag);
+        }
+        [HttpPost]
+        public IActionResult TagDetail(Tag tag) 
+        {
+            _tagService.Update(tag);
+            return RedirectToAction("Tag");
         }
         public IActionResult NoteDetail(int noteId, int contactId)
         {
@@ -48,6 +66,12 @@ namespace ContactBook.Controllers
         {
             _noteService.Delete(Id);
             return RedirectToAction("Index");
+        }
+
+        public IActionResult TagDelete(int Id) 
+        { 
+            _tagService.Delete(Id);
+            return RedirectToAction("Tag");
         }
         public IActionResult AddNote()
         {
@@ -93,7 +117,16 @@ namespace ContactBook.Controllers
             _contactService.Add(contact);
             return RedirectToAction("Index");
         }
-
+        public IActionResult AddTag()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult AddTag(Tag tag)
+        {
+            _tagService.Add(tag);
+            return RedirectToAction("Tag");
+        }
 
         public IActionResult Privacy()
         {

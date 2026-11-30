@@ -1,0 +1,21 @@
+﻿
+@model List<Tag>
+<div class="text-center">
+    @foreach (var tag in Model)
+    {
+        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="TagDetail" asp-route-id="@tag.Id">
+            <div class="card">
+                <h1>@tag.Name</h1>
+            </div>
+        </a>
+
+     
+
+    }
+    <div>
+        <a class="nav-link text-dark" asp-controller="Home" asp-action="AddTag">
+            Add Tag
+        </a>
+
+    </div>
+</div>

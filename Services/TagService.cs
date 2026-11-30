@@ -25,10 +25,10 @@ namespace ContactBook.Services
 
         public bool Delete(int id)
         {
-            var entity = _context.Contacts.FirstOrDefault(x => x.Id == id);
+            var entity = _context.Tags.FirstOrDefault(x => x.Id == id);
             if (entity != null)
             {
-                _context.Contacts.Remove(entity);
+                _context.Tags.Remove(entity);
                 _context.SaveChanges();
                 return true;
             }
