@@ -1,5 +1,5 @@
 ﻿using System.Diagnostics;
-using ContactBook.Interfaces;
+using ContactBook.Interfaces.Services;
 using ContactBook.Models;
 
 namespace ContactBook.Services

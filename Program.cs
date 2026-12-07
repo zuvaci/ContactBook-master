@@ -1,5 +1,5 @@
 using ContactBook;
-using ContactBook.Interfaces;
+using ContactBook.Interfaces.Services;
 using ContactBook.Services;
 
 var builder = WebApplication.CreateBuilder(args);

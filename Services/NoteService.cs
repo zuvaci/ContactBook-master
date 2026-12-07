@@ -1,5 +1,5 @@
 ﻿using ContactBook.Entities;
-using ContactBook.Interfaces;
+using ContactBook.Interfaces.Services;
 using ContactBook.Models;
 
 namespace ContactBook.Services
