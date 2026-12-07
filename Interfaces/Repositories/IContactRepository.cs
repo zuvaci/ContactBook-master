@@ -6,6 +6,7 @@ namespace ContactBook.Interfaces.Repositories
     {
         List<Contact> GetAll();
         Contact? GetById(int id);
+        Contact? GetDetail(int id);
 
         void Add(Contact contact);
         void Update(Contact contact);

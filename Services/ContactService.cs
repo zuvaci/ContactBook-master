@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using ContactBook.Interfaces.Repositories;
 using ContactBook.Interfaces.Services;
 using ContactBook.Models;
 
@@ -6,10 +7,10 @@ namespace ContactBook.Services
 {
     public class ContactService : IContactService
     {
-        private readonly AppDbContext _context;
-        public ContactService(AppDbContext context)
+        private readonly IContactRepository _contactRepository;
+        public ContactService( IContactRepository contactRepository)
         {
-            _context = context;
+            _contactRepository = contactRepository;
         }
         
         public Contact Add(Contact contact)
@@ -20,8 +21,8 @@ namespace ContactBook.Services
             entity.Email = contact.Email;
             entity.FullName = contact.FirstName + " " + contact.LastName;
 
-            _context.Add(entity);
-            _context.SaveChanges();
+            _contactRepository.Add(entity);
+            _contactRepository.SaveChanges();
 
             return contact;
 
@@ -34,11 +35,10 @@ namespace ContactBook.Services
 
         public bool Delete(int id)
         {
-            var entity = _context.Contacts.FirstOrDefault(x => x.Id == id);
+            var entity = _contactRepository.GetById(id);
             if (entity != null)
             {
-                _context.Contacts.Remove(entity);
-                _context.SaveChanges();
+                _contactRepository.Delete(entity);
                 return true;
             }
             return false;
@@ -46,7 +46,7 @@ namespace ContactBook.Services
 
         public List <Contact> GetAll()
         {
-            var entityList = _context.Contacts.ToList();
+            var entityList = _contactRepository.GetAll();
             var modelList = new List<Contact>();
 
             foreach (var entity in entityList) {
@@ -65,7 +65,7 @@ namespace ContactBook.Services
 
         public Contact GetById(int id)
         {
-            var entity = _context.Contacts.FirstOrDefault(e => e.Id == id);
+            var entity = _contactRepository.GetById(id);
 
             if (entity != null) {
                 var model = new Contact();
@@ -82,7 +82,7 @@ namespace ContactBook.Services
 
         public Contact Update(Contact contact)
         {
-            var entity = _context.Contacts.FirstOrDefault(e => e.Id ==  contact.Id);
+            var entity = _contactRepository.GetById(contact.Id);
 
             if (entity != null)
             {
@@ -93,7 +93,7 @@ namespace ContactBook.Services
                 
 
             }
-            _context.SaveChanges();
+            _contactRepository.SaveChanges();
             return contact;
         }
     }

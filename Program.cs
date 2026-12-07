@@ -1,6 +1,9 @@
 using ContactBook;
+using ContactBook.Interfaces.Repositories;
 using ContactBook.Interfaces.Services;
+using ContactBook.Repositories;
 using ContactBook.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +13,14 @@ builder.Services.AddScoped<ITagService, TagService>();
 builder.Services.AddScoped<IContactService, ContactService>();
 builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddDbContext<AppDbContext>();
+
+builder.Services.AddScoped<IContactRepository, ContactRepository>();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    options.UseSqlite(connectionString);
+});
 
 var app = builder.Build();
 
